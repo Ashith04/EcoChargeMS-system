@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Vehicle System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Login -->
+    <div id="login-screen">
+        <div class="login-box">
+             <h1 style="color:var(--primary); margin-bottom:20px;">EcoManage</h1>
+             
+             <form id="login-form">
+                 <h3>Login</h3>
+                 <input type="text" id="username" placeholder="Username" required>
+                 <input type="password" id="password" placeholder="Password" required>
+                 <button class="btn-primary">Login</button>
+                 <p style="margin-top:10px; font-size:0.9rem; color:#888;">
+                    No account? <a href="#" onclick="toggleAuth('register')" style="color:var(--primary)">Sign Up</a>
+                 </p>
+             </form>
+
+             <form id="register-form" class="d-none">
+                 <h3>Register</h3>
+                 <input type="text" id="reg-username" placeholder="Username" required>
+                 <input type="email" id="reg-email" placeholder="Email" required>
+                 <input type="password" id="reg-password" placeholder="Password" required>
+                 <button class="btn-primary">Create Account</button>
+                 <p style="margin-top:10px; font-size:0.9rem; color:#888;">
+                    <a href="#" onclick="toggleAuth('login')" style="color:var(--primary)">Back to Login</a>
+                 </p>
+             </form>
+        </div>
+    </div>
+
+    <!-- App -->
+    <div id="app-screen" class="d-none">
+        <nav class="sidebar">
+            <div class="logo">EcoManage 🌿</div>
+            <ul>
+                <li onclick="showView('dashboard')" class="active">Dashboard</li>
+                <li onclick="showView('vehicles')">Vehicle Management</li>
+                <li onclick="showView('sessions')">Log Session</li>
+                <li onclick="location.reload()">Logout</li>
+            </ul>
+        </nav>
+        
+        <main class="content">
+            <!-- Dashboard -->
+            <div id="dashboard-view" class="view">
+                <h2 style="margin-bottom:20px;">Fleet Overview</h2>
+                
+                <div class="dashboard-grid">
+                    <!-- Leaflet Map -->
+                    <div class="left-col">
+                        <div id="map"></div>
+                        <div class="stats-row" style="display:flex; gap:20px;">
+                            <div class="vehicle-item" style="flex:1; text-align:center;">
+                                <h3 id="total-cost" style="color:var(--primary)">INR 0.00</h3>
+                                <p>Total Cost</p>
+                            </div>
+                            <div class="vehicle-item" style="flex:1; text-align:center;">
+                                <h3 id="total-carbon" style="color:#ff4444">0 kg</h3>
+                                <p>Emissions</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vehicle List Side Panel -->
+                    <div class="right-col">
+                        <div class="vehicle-list-card">
+                            <h3 style="margin-bottom:15px; color:white;">Active Vehicles</h3>
+                            <div id="vehicle-list-container">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vehicles CRUD View (Hidden by default) -->
+            <div id="vehicles-view" class="view d-none">
+                <h2>Manage Fleet</h2>
+                <button class="btn-primary" style="width:auto; margin-bottom:20px;" onclick="document.getElementById('addVehicleModal').classList.remove('d-none')">+ Add Vehicle</button>
+                <div class="vehicle-list-card" style="height:auto;">
+                    <table style="width:100%; color:white; text-align:left; border-collapse:collapse;">
+                        <thead>
+                            <tr style="color:var(--text-muted); border-bottom:1px solid #333;">
+                                <th style="padding:10px;">ID</th>
+                                <th style="padding:10px;">Model</th>
+                                <th style="padding:10px;">Type</th>
+                                <th style="padding:10px;">Owner</th>
+                            </tr>
+                        </thead>
+                        <tbody id="crud-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+             
+             <!-- Sessions View -->
+             <div id="sessions-view" class="view d-none">
+                 <h2>Log Session</h2>
+                 <div class="vehicle-list-card" style="max-width:500px;">
+                     <form id="session-form">
+                         <label style="display:block; margin:10px 0;">Vehicle ID</label>
+                         <select id="session-vid" style="width:100%; padding:10px; background:#333; color:white; border:none; border-radius:5px;"></select>
+                         
+                         <label style="display:block; margin:10px 0;">Duration (min)</label>
+                         <input type="number" id="session-duration" style="width:100%; padding:10px; background:#333; color:white; border:none; border-radius:5px;">
+
+                         <label style="display:block; margin:10px 0;">Amount</label>
+                         <input type="number" id="session-amount" style="width:100%; padding:10px; background:#333; color:white; border:none; border-radius:5px;">
+                         
+                         <label style="display:block; margin:10px 0;">Rate</label>
+                         <input type="number" id="session-rate" style="width:100%; padding:10px; background:#333; color:white; border:none; border-radius:5px;">
+
+                         <button class="btn-primary" style="margin-top:20px;">Log</button>
+                     </form>
+                 </div>
+             </div>
+
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="addVehicleModal" class="modal d-none">
+        <div class="modal-content">
+            <h2 style="margin-bottom:20px;">Add Vehicle</h2>
+            <form id="vehicle-form">
+                <input type="text" id="v-id" placeholder="ID" required>
+                <input type="text" id="v-model" placeholder="Model" required>
+                <input type="text" id="v-type" placeholder="Type" required>
+                <input type="text" id="v-reg" placeholder="Reg" required>
+                <input type="text" id="v-owner" placeholder="Owner" required> 
+                <input type="number" id="v-eff" placeholder="Eff" step="0.1" required>
+                <div style="display:flex; gap:10px; margin-top:10px;">
+                    <button type="button" onclick="document.getElementById('addVehicleModal').classList.add('d-none')" style="background:#333; color:white; border:none; padding:10px; border-radius:5px; cursor:pointer; flex:1;">Cancel</button>
+                    <button class="btn-primary" style="margin:0; flex:1;">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+V001,Tesla Model 3,Electric,KA-01-AB-1234,Ashith,0.15,0,12.9716,77.5946,98.5,32.0
+V002,Toyota Prius,Hybrid,KA-05-MM-9999,John Doe,4.5,0,12.9780,77.6000,92.0,31.5
+V003,Nexon EV,Electric,KA-53-Z-8888,Tata Motors,0.18,1,12.9500,77.5800,85.0,28.0
+V004,Hyundai Kona,Electric,KA-03-HK-7777,Sarah Smith,0.14,0,12.9600,77.6400,99.0,33.0
+V005,Mahindra eVerito,Electric,KA-02-EV-5555,Uber Fleet,0.19,1,12.9200,77.6100,78.0,29.5
+V006,Honda City eHEV,Hybrid,KA-09-HC-4444,Rajesh K,4.2,0,12.9300,77.6200,95.0,32.0
+V007,Volvo XC40 Recharge,Electric,KA-41-V-3333,Luxury Travels,0.22,0,12.9800,77.5700,97.0,34.0
+V008,MG ZS EV,Electric,KA-51-MG-2222,ZoomCars,0.17,0,12.9900,77.6600,94.0,31.0
+V009,Kia EV6,Electric,KA-04-K-1111,Eco Taxis,0.16,1,12.9100,77.5600,88.0,30.0
+V010,BMW iX,Electric,KA-50-B-0000,Premium Rides,0.21,0,13.0000,77.5500,99.5,35.0
